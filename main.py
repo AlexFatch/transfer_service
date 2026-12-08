@@ -5,7 +5,7 @@ from typing import Literal
 from fastapi import FastAPI, HTTPException, Query, status
 from fastapi.exceptions import RequestValidationError
 from fastapi.responses import JSONResponse
-from pydantic import BaseModel, Field
+from pydantic import AliasChoices, BaseModel, Field
 
 from fees import InvalidTransferAmountError, calculate_fee
 from db import get_connection
@@ -16,8 +16,16 @@ app = FastAPI(title="Wiremit Transfers API", version="0.1.0")
 
 
 class CreateTransferRequest(BaseModel):
-    customer_id: int = Field(..., gt=0)
-    recipient_id: int = Field(..., gt=0)
+    customer_id: int = Field(
+        ...,
+        gt=0,
+        validation_alias=AliasChoices("customerId", "customer_id"),
+    )
+    recipient_id: int = Field(
+        ...,
+        gt=0,
+        validation_alias=AliasChoices("recipientId", "recipient_id"),
+    )
     amount: Decimal
 
 

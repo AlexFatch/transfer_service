@@ -16,7 +16,8 @@ CREATE TABLE recipients (
     full_name VARCHAR(150) NOT NULL,
     phone_number VARCHAR(30) NOT NULL,
     payout_method VARCHAR(50) NOT NULL,
-    created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+    created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+    UNIQUE (customer_id, id)
 );
 
 CREATE TABLE transfers (
@@ -29,7 +30,11 @@ CREATE TABLE transfers (
     status VARCHAR(20) NOT NULL DEFAULT 'PENDING'
         CHECK (status IN ('PENDING', 'PAID', 'FAILED', 'CANCELLED')),
     created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
-    CONSTRAINT chk_transfer_total_matches CHECK (total = amount + fee)
+    CONSTRAINT chk_transfer_total_matches CHECK (total = amount + fee),
+    CONSTRAINT fk_transfer_recipient_belongs_to_customer
+        FOREIGN KEY (customer_id, recipient_id)
+        REFERENCES recipients(customer_id, id)
+        ON DELETE RESTRICT
 );
 
 CREATE INDEX idx_recipients_customer_id ON recipients(customer_id);

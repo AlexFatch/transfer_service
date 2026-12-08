@@ -18,7 +18,6 @@ WHERE t.status = 'PENDING'
 ORDER BY t.created_at ASC;
 
 -- (b) Show total amount and total fees per customer for this month, highest first
--- Note: Excludes FAILED and CANCELLED transfers so only active/completed volume is counted.
 SELECT
     c.id AS customer_id,
     c.full_name AS customer_name,
@@ -29,7 +28,6 @@ LEFT JOIN transfers t
     ON t.customer_id = c.id
     AND t.created_at >= DATE_TRUNC('month', NOW())
     AND t.created_at < DATE_TRUNC('month', NOW()) + INTERVAL '1 month'
-    AND t.status IN ('PENDING', 'PAID')
 GROUP BY c.id, c.full_name
 ORDER BY total_amount DESC, total_fees DESC;
 

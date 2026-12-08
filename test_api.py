@@ -134,7 +134,7 @@ def test_health_ok(client):
 def test_create_transfer_valid_201(client):
     res = client.post(
         "/transfers",
-        json={"customer_id": 1, "recipient_id": 101, "amount": "50.00"},
+        json={"customerId": 1, "recipientId": 101, "amount": "50.00"},
     )
     assert res.status_code == 201
     body = res.json()
