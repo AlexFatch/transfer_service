@@ -7,7 +7,7 @@ First version of Wiremit's USD transfers service built with **Python**, **FastAP
 - **Fee rules:** 3% of the transfer amount with a USD 2.00 minimum, rounded half-up to two decimal places (`Decimal` / `NUMERIC(12, 2)`), for transfer amounts between USD 10.00 and USD 1,000.00.
 - **Request body fields:** Accepts the brief's `customerId` and `recipientId` fields, plus `customer_id` and `recipient_id` for convenience.
 - **Monthly volume query (`queries.sql`):** Query (b) aggregates all transfers for the current calendar month, including PENDING, PAID, FAILED and CANCELLED records.
-- **Local Docker note:** Local Docker Desktop execution was constrained on older personal laptops/OS builds, so `Dockerfile`, `docker-compose.yml`, and GitHub Actions CI are configured and verified in CI while local testing also ran directly against PostgreSQL.
+- **Container & CI setup:** `Dockerfile`, `docker-compose.yml`, `.env.example`, and `.github/workflows/ci.yml` are configured for containerized and CI execution; local verification was completed directly against PostgreSQL using `pytest -v` and `uvicorn`.
 
 ## How to Start the Service
 
